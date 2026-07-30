@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-charcoal text-showroom font-body;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display uppercase tracking-wide;
+  }
+  /* Visible keyboard focus ring everywhere, matches the racing accent */
+  :focus-visible {
+    outline: 2px solid #C8352E;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Dealer "price tag" numeral style used for price + stock counts */
+  .gauge-number {
+    @apply font-mono tabular-nums;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
